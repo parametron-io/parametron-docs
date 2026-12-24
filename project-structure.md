@@ -8,6 +8,7 @@ This is a structural index. For conceptual guidance and reading order, see
 | File | Purpose |
 |------|---------|
 | [README.md](README.md) | Repository entry point and navigation hub |
+| [AGENTS.md](AGENTS.md) | Agent entry point and repository-local documentation rules |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose and validate documentation changes |
 | [LICENSE](LICENSE) | CC BY-SA 4.0 license text |
 | [project-structure.md](project-structure.md) | This file — structural index |
@@ -17,6 +18,7 @@ This is a structural index. For conceptual guidance and reading order, see
 | [docs/engine/README.md](docs/engine/README.md) | Canonical current Engine engineering documentation |
 | [docs/engine/adapters/README.md](docs/engine/adapters/README.md) | Current Engine adapter-domain contracts and ownership |
 | [docs/engine/adapters/freecad/architecture.md](docs/engine/adapters/freecad/architecture.md) | FreeCAD adapter architecture, ownership boundary, and capability areas |
+| [docs/engine/adapters/freecad/authoring-capture.md](docs/engine/adapters/freecad/authoring-capture.md) | FreeCAD capture authoring workflows and v0 boundaries |
 | [docs/engine/adapters/freecad/runtime.md](docs/engine/adapters/freecad/runtime.md) | FreeCAD headless runtime invocation and execution lifecycle |
 | [docs/engine/adapters/freecad/handoff.md](docs/engine/adapters/freecad/handoff.md) | Engine observation/provenance handoff and required FreeCAD native responsibilities |
 | [docs/engine/adapters/freecad/contracts/artifacts.md](docs/engine/adapters/freecad/contracts/artifacts.md) | FreeCAD STEP/CSV/PDF artifact export contract |
@@ -96,6 +98,7 @@ This is a structural index. For conceptual guidance and reading order, see
 │       │   │   │   ├── result-and-failure.md
 │       │   │   │   └── target-mutations.md
 │       │   │   ├── architecture.md
+│       │   │   ├── authoring-capture.md
 │       │   │   ├── handoff.md
 │       │   │   └── runtime.md
 │       │   └── README.md
@@ -130,10 +133,11 @@ This is a structural index. For conceptual guidance and reading order, see
 │       │   ├── job-submission.md
 │       │   └── reporting.md
 │       └── README.md
+├── AGENTS.md
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── project-structure.md
 └── README.md
 
-14 directories, 49 files
+14 directories, 56 files
 ```
