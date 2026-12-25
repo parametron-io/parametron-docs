@@ -158,7 +158,10 @@ parameter, reference graph, BOM/component, failure, and verification records.
 In standalone use, Engine writes a local record/artifact package. Engine-produced
 records may be consumed by PDM and associated with revisions; PDM persists and
 organizes accepted outputs without reinterpreting raw native evidence or
-duplicating Engine normalization and verification rules.
+duplicating Engine normalization and verification rules. The bounded ingestion
+boundary for retained families, raw-evidence separation, managed-context
+association, and principle-level query ownership is defined in
+[PDM Engine Record-Package Ingestion Boundary](../pdm/record-package-ingestion.md).
 
 ## Determinism Boundaries
 

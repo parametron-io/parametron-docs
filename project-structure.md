@@ -55,6 +55,7 @@ This is a structural index. For conceptual guidance and reading order, see
 | [docs/engine/reference/target-action-contract.md](docs/engine/reference/target-action-contract.md) | Semantic target-action validation and runtime projection |
 | [docs/pdm/README.md](docs/pdm/README.md) | PDM design manifest, roadmap, and adopted engineering lessons |
 | [docs/pdm/manifest.md](docs/pdm/manifest.md) | PDM architecture, data model, API surface, and phased roadmap manifest |
+| [docs/pdm/record-package-ingestion.md](docs/pdm/record-package-ingestion.md) | Bounded PDM ingestion and ownership boundary for Engine record packages |
 | [docs/development/workflow.md](docs/development/workflow.md) | GitHub-native engineering workflow and coordination rules |
 | [docs/development/verification-standard.md](docs/development/verification-standard.md) | Canonical definition of done for all phases and issues |
 | [docs/governance/open-source.md](docs/governance/open-source.md) | Parametron open-source intent and scope |
@@ -129,12 +130,13 @@ This is a structural index. For conceptual guidance and reading order, see
 │   │   └── README.md
 │   └── pdm
 │       ├── README.md
-│       └── manifest.md
+│       ├── manifest.md
+│       └── record-package-ingestion.md
 ├── AGENTS.md
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
 └── project-structure.md
 
-15 directories, 54 files
+15 directories, 55 files
 ```
