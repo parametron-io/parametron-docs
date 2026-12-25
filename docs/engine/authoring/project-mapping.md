@@ -257,7 +257,7 @@ The string `"box_model"` is a key in the project mapping's `resources.models`. A
 
 The DSL file itself does not contain or reference physical paths. Physical paths live only in the project mapping.
 
-Current capture-backed project-mode validation is intentionally narrow. It covers `source_model` consistency and numeric DSL parameters that feed manifest `parameterAssignments[]`. It does not yet imply that all CAD-backed groups, mutation targets, metadata references, or output scopes are expressible and resolved through the current DSL surface.
+Capture-backed project-mode validation and execution cover `source_model` consistency, numeric DSL parameters that feed manifest `parameterAssignments[]`, supported target actions resolved through captured native capabilities, target-scoped metadata declarations resolved through captured metadata ownership/value kinds, and capture-backed drawing semantic projection. They do not imply arbitrary output scope semantics, separate-resource drawing capture, drawing layout automation, or derived export semantics. The opt-in complete real-FreeCAD rehearsal proves these supported capture-backed paths through the normal Engine → real FreeCAD project-mode execution path; see [Complete Real FreeCAD Rehearsal](../adapters/freecad/complete-rehearsal.md).
 
 ---
 

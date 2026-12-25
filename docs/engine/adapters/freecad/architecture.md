@@ -209,6 +209,16 @@ publishes a resource manifest of its own. See
 [contracts/integrity-request.md](contracts/integrity-request.md), and
 [contracts/integrity-evidence.md](contracts/integrity-evidence.md).
 
+## Verified Complete Execution
+
+The opt-in complete real-FreeCAD rehearsal verifies the normal project-mode
+Engine → production launcher → FreeCAD 1.1.4 path for canonical lifecycle,
+`let`/parameter overrides, target actions, target-scoped metadata mutation and
+observation, embedded technical drawing capture semantics, observation/reference
+evidence, representative failures, and repeated-run determinism. See
+[Complete Real FreeCAD Rehearsal](complete-rehearsal.md) for ownership, verified
+surfaces, and non-claims.
+
 ## GUI and Capture Boundary
 
 Capture authoring is implemented as a GUI-free core plus an optional FreeCAD
@@ -233,6 +243,8 @@ the current FreeCAD adapter.
   runtime processing pipeline, attempt isolation, and verification.
 - [FreeCAD Capture Authoring](authoring-capture.md) — implemented capture
   workflow, files, rules, and v0 limitations.
+- [Complete Real FreeCAD Rehearsal](complete-rehearsal.md) — verified normal
+  Engine → FreeCAD execution path, ownership, determinism, and non-claims.
 - [Record Contracts](../../reference/record-contracts.md) — normalized record
   families and packaging.
 - [Target-Action Contract](../../reference/target-action-contract.md) —

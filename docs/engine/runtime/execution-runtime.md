@@ -75,8 +75,13 @@ not HTTP API target-mutation submission. FreeCAD separately proves real-native
 target-mutation execution and requested target-state observation against exact
 Engine-production-materialized contracts. This is distinct from Engine's
 controlled-runtime orchestration proof; the shared file contract is aligned on
-both sides. No single live production Engine process invoking real FreeCAD is
-established. See [Target-Action Contract](../reference/target-action-contract.md)
+both sides. The opt-in complete real-FreeCAD rehearsal establishes the live
+production Engine → production launcher → real FreeCAD 1.1.4 path through the
+normal project-mode CLI for canonical lifecycle, supported target actions,
+metadata coexistence, embedded drawing capture semantics, evidence, and
+representative failures; see
+[Complete Real FreeCAD Rehearsal](../adapters/freecad/complete-rehearsal.md).
+See [Target-Action Contract](../reference/target-action-contract.md)
 for semantic ownership and proof scope.
 
 CAD-runtime execution is composed of four decoupled layers:
@@ -666,3 +671,4 @@ semantic table fingerprints.
 - [Execution Model](../architecture/execution-model.md) — Scheduler, executor, and worker pool.
 - [Reporting](reporting.md) — `prm.report.json` schema and contract.
 - [Record Contracts](../reference/record-contracts.md) — Normalized record models and packaging rules.
+- [Complete Real FreeCAD Rehearsal](../adapters/freecad/complete-rehearsal.md) — Verified normal Engine → FreeCAD execution path and non-claims.

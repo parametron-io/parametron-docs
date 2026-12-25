@@ -314,7 +314,13 @@ repair, and repeated capture produces byte-identical `prm.cad.json` and
 document and `prm.project.json` are unchanged, and it operates on temporary
 copies so committed fixtures are never modified. Repository-local commands,
 fixture digests, and the accepted Engine outcome are recorded in
-`parametron-freecad`'s `docs/test-matrix.md`.
+`parametron-freecad`'s `docs/test-matrix.md`. The complete real-FreeCAD rehearsal
+additionally consumes these committed capture fixtures through the normal Engine
+project-mode execution path and proves deterministic semantic drawing
+projections, ordered sheets, embedded topology, and semantic/native identity
+separation without drawing-relationship leakage into runtime, reference,
+integrity, or record-package surfaces; see
+[Complete Real FreeCAD Rehearsal](complete-rehearsal.md).
 
 ## Current v0 Limitations
 
@@ -343,3 +349,5 @@ normalized records remain Engine-owned.
   `prm.project.json` contract.
 - [Target-Action Contract](../../reference/target-action-contract.md) —
   Engine's target-action and runtime-handoff semantics.
+- [Complete Real FreeCAD Rehearsal](complete-rehearsal.md) — verified normal
+  Engine → FreeCAD execution path and ownership/non-claims.
