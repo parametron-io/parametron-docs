@@ -59,7 +59,10 @@ between planning and CAD-native execution. FreeCAD is the currently implemented
 Engine CAD adapter. The [FreeCAD handoff](adapters/freecad/handoff.md) states the
 remaining native implementation responsibilities for the observation and
 provenance phase, and [FreeCAD Capture Authoring](adapters/freecad/authoring-capture.md)
-documents the implemented capture workflow and its v0 limitations.
+documents the implemented capture workflow and its v0 limitations. The
+[Complete Real FreeCAD Rehearsal](adapters/freecad/complete-rehearsal.md)
+documents the verified normal Engine → FreeCAD execution path, ownership
+boundaries, determinism guarantees, and explicit non-claims.
 
 Centralizing engineering documentation does not transfer implementation
 ownership. Implementation repositories remain authoritative for their source

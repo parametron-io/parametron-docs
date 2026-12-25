@@ -370,6 +370,13 @@ Specifically:
   `observation.targetState` when requested. `components` remains recognized
   contract shape only and is rejected if enabled.
 
+The opt-in complete real-FreeCAD rehearsal exercises parameter and metadata
+observation, target-state observation, and reference evidence through the
+normal Engine project-mode path against real FreeCAD 1.1.4, including
+deterministic metadata mutation failures at stage `metadata` that prevent later
+observation and emit no observation records; see
+[Complete Real FreeCAD Rehearsal](../complete-rehearsal.md).
+
 ## Failure behavior
 
 Request loading, source hashing, observation generation, serialization, and

@@ -283,4 +283,9 @@ by canonicalization tests.
 For project ingestion and model resource resolution, see
 [project mapping](project-mapping.md). Authoring-time value semantics belong to
 [DSL semantics](dsl-semantics.md); plans belong to
-[IR and planning](ir-and-planning.md).
+[IR and planning](ir-and-planning.md). The opt-in complete real-FreeCAD
+rehearsal validates capture-backed semantic metadata identity separation from
+native owner/property identity and embedded technical drawing semantic
+projection/native selector separation through normal Engine → real FreeCAD
+execution; see
+[Complete Real FreeCAD Rehearsal](../adapters/freecad/complete-rehearsal.md).

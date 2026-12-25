@@ -374,10 +374,13 @@ is skipped unless `PARAMETRON_RUN_METADATA_ENGINE_ACCEPTANCE_PROOF=1` is set.
 
 The production-execute proof establishes the supported native capability
 boundary beyond the focused tests above. It does not establish arbitrary-object
-deletion, a broader deletion policy, byte-identical `.FCStd` serialization, or
-the later live Engine-to-real-FreeCAD rehearsal. FreeCAD's observed state is raw
-native evidence; Engine retains expected-state comparison, verification, and
-normalization.
+deletion, a broader deletion policy, or byte-identical `.FCStd` serialization.
+The opt-in complete real-FreeCAD rehearsal exercises the normal Engine → real
+FreeCAD project-mode path for supported target actions (including unsafe Sketch
+deletion rejection at stage `deletion`) and metadata coexistence; see
+[Complete Real FreeCAD Rehearsal](../complete-rehearsal.md). FreeCAD's observed
+state is raw native evidence; Engine retains expected-state comparison,
+verification, and normalization.
 
 ## Ownership
 

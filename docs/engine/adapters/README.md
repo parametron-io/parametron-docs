@@ -79,7 +79,9 @@ invocation and execution lifecycle. Manifest, observation, reference-
 traversal, occurrence, bounded-fact, artifact, result/failure,
 target-mutation, integrity request/evidence, and in-process invocation contracts
 are documented under [freecad/contracts/](freecad/contracts/). FreeCAD capture
-authoring is documented in [FreeCAD Capture Authoring](freecad/authoring-capture.md).
+authoring is documented in [FreeCAD Capture Authoring](freecad/authoring-capture.md),
+and the verified end-to-end execution path is summarized in
+[Complete Real FreeCAD Rehearsal](freecad/complete-rehearsal.md).
 The [FreeCAD handoff](freecad/handoff.md) states the remaining native
 implementation responsibilities and the Engine-owned semantics the adapter must
 not duplicate.

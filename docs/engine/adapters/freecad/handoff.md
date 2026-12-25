@@ -156,6 +156,8 @@ This handoff does not require or authorize:
 - a second schema for any semantic surface already owned by Engine.
 
 See [FreeCAD Adapter Architecture](architecture.md) and
-[FreeCAD Runtime](runtime.md) for the implemented runtime boundary, and
+[FreeCAD Runtime](runtime.md) for the implemented runtime boundary,
+[Complete Real FreeCAD Rehearsal](complete-rehearsal.md) for the verified normal
+Engine → FreeCAD execution path, and
 [Engine record contracts](../../reference/record-contracts.md) for normalized
 record and package semantics.

@@ -47,6 +47,17 @@ declared saved source, discovers top-down capture candidates, and writes
 Engine, mutate the source document, or create a project. See
 [authoring-capture.md](authoring-capture.md).
 
+## Complete real rehearsal
+
+The opt-in complete real-FreeCAD rehearsal exercises this runtime through the
+normal Engine project-mode CLI path against fresh working copies of committed
+real capture fixtures. It proves canonical parameter/target execution,
+target-scoped metadata mutation/observation, embedded drawing capture semantics,
+and representative real failures (`metadata`, `deletion`, `document_open`),
+while preserving Engine verification and normalized-record ownership. See
+[Complete Real FreeCAD Rehearsal](complete-rehearsal.md) for verified surfaces,
+determinism guarantees, and non-claims.
+
 ## Invocation
 
 For the separate in-process `run_engine_invocation` callable, its request
