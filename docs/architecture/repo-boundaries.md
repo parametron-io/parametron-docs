@@ -1,48 +1,123 @@
 # Parametron Repository Boundaries
 
-This document defines the ownership boundaries for the current public
-engineering components: **Engine** and **CAD adapters**, with **FreeCAD** as
-the first adapter implementation.
+This document defines the ownership boundaries for the Parametron product
+components: **Studio**, **PDM**, **Runner**, **Engine**, and **CAD adapters**
+(with **FreeCAD** as the first adapter implementation).
 
 The goal is to prevent responsibility drift: no repository grows into another
 repository's role.
 
-## Current Public Engineering Model
+## Current Product Model
 
 ```text
-project / DSL / tables
-  -> Engine
-      -> CAD adapter
-          -> FreeCAD where selected
-  -> Engine-normalized records / local outputs
+Studio
+  -> PDM
+      -> Runner
+          -> Engine (one job-scoped CLI process)
+              -> CAD adapter
+                  -> FreeCAD or another configured CAD runtime
+          <- Engine results, records, and artifacts
+      <- job status and execution outputs
+  <- project, job, and engineering results
 ```
 
-Engine runs standalone, locally and headlessly. It does not require any
-external service to validate, plan, or execute local projects.
+This is the single supported end-user execution path for both single-user and
+multi-user deployments. The components have separate responsibilities, but they
+do not form separate operating modes. See the
+[System Overview](system-overview.md) for the durable product-level
+responsibility definitions.
+
+Engine runs standalone, locally and headlessly, and does not require any
+external service to validate, plan, or execute local projects. Standalone
+Engine use is a development, diagnostics, and automated-verification path; it
+is not a PDM-free end-user operating mode and does not replace the product
+execution flow.
+
+## Studio
+
+Studio (`parametron-studio`, future desktop client) owns:
+
+- the desktop user experience, project interaction, DSL authoring, engineering
+  views, and user-initiated operations;
+- PDM API client behavior and the local content-addressed cache used to avoid
+  redundant binary downloads.
+
+Studio does not own:
+
+- direct Engine invocation or an alternative Engine execution path;
+- job scheduling, durable engineering storage, or CAD-native execution;
+- engineering dependency/reference resolution (including checkout-time
+  dependency expansion).
+
+## PDM
+
+PDM (`parametron-pdm`) is the authoritative product-level orchestrator and API
+boundary. It owns:
+
+- the single product-facing HTTP API consumed by Studio and other authorized
+  clients;
+- project and repository management, server-side bare Git, content-addressed
+  object storage with presigned URLs, hard-fork provenance, and global online
+  checkout/locking policy;
+- durable engineering data, resource and revision history, append-only audit
+  events, and retrieval;
+- declarative RBAC, workflow, metadata, and native notification policy
+  validation and enforcement;
+- accepting execution requests, resolving repository/job inputs, scheduling
+  jobs, issuing short-lived job-scoped tokens, selecting eligible runners,
+  tracking job state, and accepting execution outputs for persistence.
+
+PDM does not own:
+
+- Engine validation, planning, engineering verification, or CAD-native
+  operations;
+- normalized engineering record semantics or raw CAD evidence interpretation.
+
+The PDM living design manifest is maintained in
+[PDM Documentation](../pdm/README.md).
+
+## Runner
+
+Runner (`parametron-runner`, delivered with PDM in the initial phases) owns:
+
+- worker registration, capability reporting (OS, tool/adapter versions, and CAD
+  `license_slots`), and job acceptance via outbound polling;
+- job-scoped workspace materialization using short-lived job-scoped tokens and
+  PDM API / presigned object-storage URLs, without direct bare-Git access;
+- host capability matching, starting job executables, capturing logs, and
+  collecting declared outputs;
+- cancellation, timeouts, execution failures, and reporting to PDM.
+
+Runner is not Engine-specific and does not own:
+
+- engineering DSL semantics, normalized CAD evidence, or product-level
+  workflow and persistence decisions.
 
 ## Engine
 
+Engine (`parametron-engine`) is a deterministic, headless, CLI-invoked
+engineering executor. Runner starts Engine for a specific job and Engine exits
+after the invocation.
+
 Engine owns:
 
-- DSL and table validation
-- planning
-- deterministic engineering execution
-- adapter contracts
-- CAD capability invocation (observation, mutation, export, reference graph)
-- normalization of CAD runtime results
-- normalized engineering record production
-- deterministic failure classification
-- local record/artifact package production for standalone use
+- DSL and table validation;
+- intermediate representation and deterministic planning;
+- simulation and deterministic engineering execution;
+- adapter contracts and CAD capability invocation (observation, mutation,
+  export, reference graph);
+- normalization of CAD runtime results;
+- normalized engineering record production and deterministic failure
+  classification;
+- local record/artifact package production for standalone use.
 
 Engine does not own:
 
-- runtime-specific CAD execution
-- durable product storage
-- product workflow and policy
-- user or permission management
-
-Engine may execute engineering work requested by a standalone local caller. It
-does not decide product workflow policy.
+- product orchestration, durable VCS history, user authorization, persistent
+  job scheduling, or runner fleet management;
+- runtime-specific CAD execution, product workflow and policy, or durable
+  product storage;
+- a persistent service lifecycle or a product-facing HTTP API.
 
 ## CAD Adapters
 
@@ -80,10 +155,10 @@ Engine + FreeCAD are the immediate public engineering implementation focus.
 Engine is the producer of engineering facts: execution, artifact, observation,
 parameter, reference graph, BOM/component, failure, and verification records.
 
-In standalone use, Engine writes a local record/artifact package. This output
-is described as *PDM-ready* where that reflects existing Engine contracts.
-Engine-produced records may later be consumed by other systems; those systems
-are outside the scope of this repository.
+In standalone use, Engine writes a local record/artifact package. Engine-produced
+records may be consumed by PDM and associated with revisions; PDM persists and
+organizes accepted outputs without reinterpreting raw native evidence or
+duplicating Engine normalization and verification rules.
 
 ## Determinism Boundaries
 
@@ -96,6 +171,11 @@ Determinism is a tested property, not a descriptive claim.
 - CAD adapters must ensure stable runtime result contracts where possible,
   explicit runtime errors, no hidden direct writes outside the Engine contract,
   and no unclassified nondeterministic output leaking into normalized records.
+- Runner must report execution outcomes and failures explicitly rather than
+  silently substitute or reinterpret engineering results.
+- PDM must preserve the association between a job, its selected project
+  revision and declared inputs, its execution evidence, and its recorded
+  outputs.
 
 ## Cross-Repository Dependencies
 
@@ -113,11 +193,14 @@ rules.
 ## Summary
 
 ```text
-Engine       = deterministic engineering execution and normalized records
+Studio       = desktop UI/UX; PDM API client
+PDM          = single product-facing API, VCS, policy, persistence,
+               orchestration, and job scheduling
+Runner       = persistent Linux/Windows-capable job execution service
+Engine       = one-shot, headless CLI engineering executor and record producer
 CAD adapters = runtime-specific CAD operations behind Engine contracts
 FreeCAD      = one CAD adapter/runtime implementation
 ```
 
-No repository grows into another repository's role. Engine produces
-engineering facts; CAD adapters perform CAD runtime operations; determinism is
-verified through tests.
+The system has one supported end-user execution path:
+Studio -> PDM -> Runner -> Engine -> CAD adapter.

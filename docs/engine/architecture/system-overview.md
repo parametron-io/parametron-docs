@@ -31,7 +31,7 @@ The normal CLI also plans directly from the validated AST; it does not require a
 IR serialization round trip. Both authoring representations and the execution
 plan belong to Engine.
 
-The CLI and HTTP API expose local execution. Engine owns execution contracts,
+The CLI exposes local execution. Engine owns execution contracts,
 retry decisions, evidence validation, artifact acceptance, and local record
 packages. It does not own durable workflow/storage policy.
 

@@ -109,7 +109,7 @@ The executable is selected once for the package and reused across attempts.
 CSV and manifest steps dispatch through `Adapter.Run`. `RunCADRuntime`
 dispatches through `CADRuntimeOrchestrator` with package payloads, job and
 product identity, step ID, product directory, executable selection, and a
-one-based attempt number. Normal CLI and default API construction use the
+one-based attempt number. Normal CLI construction uses the
 Engine-owned `cadruntime.FreeCADRuntimeAdapter` and outcome-consuming executors.
 See [adapter architecture](../adapters/README.md) for those
 contracts and the attempt workspace.
@@ -146,12 +146,11 @@ alone does not establish artifact acceptance: normal CAD artifact registration
 requires an explicit Engine verification pass.
 
 The CLI configures step-time artifact registration, with the CAD-runtime step
-required to be final. The API owns completion-time registration and writes the
-report before publishing terminal job status. API job lifecycle and transport
-state are separate from the deterministic `job.Job` execution unit.
+required to be final, and writes the execution report when the run completes.
+Persistent job lifecycle and transport state are owned by PDM, not Engine; they
+are separate from the deterministic `job.Job` execution unit.
 
 The [execution runtime](../runtime/execution-runtime.md) owns the detailed
 CAD-runtime invocation, evidence validation, verification, and outcome-consumption
 pipeline, together with runtime output surfaces. See also
-[job lifecycle](../runtime/job-lifecycle.md) for API state transitions and
 [record contracts](../reference/record-contracts.md) for normalized records.

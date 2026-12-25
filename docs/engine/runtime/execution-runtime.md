@@ -70,8 +70,8 @@ not real FreeCAD. It reads canonical schema `1.0` `prm.export-manifest.json` and
 `prm.observed.json`. The proof covers suppression and unsuppression, hide and
 unhide, deletion, combined mutation families, Part and Assembly destination
 identity, deterministic ordering and materialization, attempt-contained
-authoritative paths, and staged source use. It covers the normal CLI path,
-not HTTP API target-mutation submission. FreeCAD separately proves real-native
+authoritative paths, and staged source use. It covers the normal CLI path.
+FreeCAD separately proves real-native
 target-mutation execution and requested target-state observation against exact
 Engine-production-materialized contracts. This is distinct from Engine's
 controlled-runtime orchestration proof; the shared file contract is aligned on
@@ -221,7 +221,7 @@ func (e *Executor) ExecutePackage(ctx context.Context, pkg *handoff.Package) err
 `PackageExecutionOptions.OccurrenceObservation` is a
 `*recordcontract.OccurrenceRequest`. It requests one scope with requirement
 `optional` or `complete`. `ExecutePackage` delegates with empty options and
-preserves ordinary execution. Public CLI flags, DSL, and HTTP submission do not
+preserves ordinary execution. Public CLI flags and DSL do not
 author this intent; generic traversal never fabricates it. The canonical
 [occurrence contract](../reference/record-contracts.md#explicit-occurrence-observation)
 owns evidence shape, identity, native eligibility, completeness, and rollup.

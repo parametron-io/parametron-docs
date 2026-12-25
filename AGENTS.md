@@ -8,7 +8,9 @@ the linked canonical files below instead of duplicating their rules here.
 
 `parametron-docs` owns public cross-repository architecture, adapter contracts,
 conventions, phases, verification standards, and workflow documentation for the
-current Engine + FreeCAD engineering system.
+Parametron product components (Studio, PDM, Runner, Engine, CAD adapters), with
+the completed implementation focus on Engine + FreeCAD and initial PDM
+implementation.
 
 Implementation code, runtime behavior, tests, and implementation-local
 documentation stay in the repository that owns the behavior
@@ -19,8 +21,9 @@ behavior or make this repository a private development journal or status store.
 
 - [README](README.md) and [Project Structure](project-structure.md) — repository entry points and document index
 - [Contributing](CONTRIBUTING.md) — contribution scope and validation expectations
-- [Repository Boundaries](docs/architecture/repo-boundaries.md) and [System Overview](docs/architecture/system-overview.md) — current public ownership and system flow
+- [Repository Boundaries](docs/architecture/repo-boundaries.md) and [System Overview](docs/architecture/system-overview.md) — product-level ownership, component flow, and durable responsibility boundaries
 - [Engine Documentation](docs/engine/README.md) — canonical Engine architecture, authoring, runtime, CLI, adapter, and record contracts
+- [PDM Documentation](docs/pdm/README.md) — PDM design manifest, roadmap, and adopted engineering lessons
 - [Development Workflow](docs/development/workflow.md) and [Verification Standard](docs/development/verification-standard.md) — cross-repository work and completion evidence
 - [Phase System](docs/conventions/phases.md), [Naming Conventions](docs/conventions/naming.md), and [Commit Messages](docs/conventions/commit-messages.md) — canonical process and naming rules
 
