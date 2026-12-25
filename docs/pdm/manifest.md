@@ -159,7 +159,7 @@
   - **Phase 1:** Only the built-in `engine` executor (prepares the workspace, runs the `parametron-engine` CLI job-scoped, collects outputs).
   - **Phase 2 (Future):** A generic `shell`/`container` executor can be added for general script/command jobs without changing the PDM <-> Runner protocol.
 - **Artifact Policy:** Derived outputs are not committed to the repository by default; they are stored in PDM Artifact Storage keyed by `(RepoID, CommitSHA, JobID)` (customizable through the `ci.yml` flow if desired).
-- **Deterministic Records:** Normalized records and provenance produced by Engine are associated with revisions and stored by PDM.
+- **Deterministic Records:** Normalized records and provenance produced by Engine are associated with revisions and stored by PDM. The bounded retention, raw-evidence separation, managed-context association, and query/ownership boundary for Engine record packages is defined in the [Engine Record-Package Ingestion Boundary](record-package-ingestion.md).
 
 ---
 

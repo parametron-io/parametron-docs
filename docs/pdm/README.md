@@ -28,8 +28,20 @@ write-ahead check-in intents, outbound runner polling, append-only audit
 events, per-branch commit serialization, local file-attribute handling, and
 content-cache hardlink safety.
 
+## Record-Package Ingestion Boundary
+
+The bounded ownership and ingestion boundary between Engine record packages and
+PDM durable storage/query is defined in
+[Engine Record-Package Ingestion Boundary](record-package-ingestion.md). It
+covers the retained normalized record families, raw-evidence separation,
+managed PDM context associations, acceptance/identity principles, and
+principle-level read/query ownership without fixing concrete schema or API
+details.
+
 ## Related Documentation
 
+- [Engine Record-Package Ingestion Boundary](record-package-ingestion.md) —
+  bounded PDM ingestion ownership for Engine normalized record packages.
 - [System Overview](../architecture/system-overview.md) — product-level
   component flow and responsibility boundaries.
 - [Repository Boundaries](../architecture/repo-boundaries.md) — repository
