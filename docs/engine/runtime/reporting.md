@@ -5,8 +5,7 @@ completion of a run. It records run-level
 status, timing, step outcomes, registered artifacts, and structured error
 diagnostics.
 
-The report is written atomically to `<runRoot>/prm.report.json` in CLI runs, and to
-`<runRoot>/jobs/<jobID>/prm.report.json` in API runs.
+The report is written atomically to `<runRoot>/prm.report.json`.
 
 ## Schema Structure
 
@@ -105,11 +104,9 @@ The report is written atomically to `<runRoot>/prm.report.json` in CLI runs, and
 | `artifacts` | array | List of registered completion artifacts across all jobs. |
 | `error` | object | Structured error summary (present on failure, omitted on success). |
 
-`status: "timeout"` is an explicit report outcome classification. It is not a
-job lifecycle state: the job-state view represents the same execution error as
-`state: "failed"` with `error.timeout = true`. See
-[Job Lifecycle](job-lifecycle.md) for lifecycle state and failure metadata
-semantics.
+`status: "timeout"` is an explicit report outcome classification. Persistent
+job lifecycle state belongs to PDM; Engine records the timeout through
+`error.timeout = true`.
 
 ## Runtime Object
 
@@ -163,7 +160,7 @@ semantics.
 
 These entries are an operational summary of produced files; they do not carry
 artifact-store `id` or `class`. Artifact identity and classification belong to
-the canonical [job-scoped artifact inventory](job-artifacts.md), while normalized
+the artifact store manifest (`prm.artifact-store-manifest.json`), while normalized
 record identity and class belong to the [ArtifactRecord contract](../reference/record-contracts.md).
 One physical output can produce both an `execution_output` fact and a
 `verified_artifact` fact with distinct artifact-store IDs. Because `prm.report.json`
@@ -226,5 +223,4 @@ result-content failures distinguishable. See
 ## Related Documents
 
 - [Execution Runtime](execution-runtime.md) — Runtime output files, cache, and verification.
-- [Job Lifecycle](job-lifecycle.md) — Job lifecycle state machine and status responses.
 - [Record Contracts](../reference/record-contracts.md) — Normalized record contracts derived from report data.

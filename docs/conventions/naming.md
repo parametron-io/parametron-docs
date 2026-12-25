@@ -32,6 +32,7 @@ Examples:
 - `parametron-docs`
 - `parametron-engine`
 - `parametron-freecad`
+- `parametron-pdm`
 
 Rules:
 
@@ -221,7 +222,7 @@ define policy without renaming existing variables or changing their behavior.
 
 ## Engine Terminology
 
-Use `standalone local/headless Engine` for local CLI/API execution,
+Use `standalone local/headless Engine` for local CLI execution,
 diagnostics, validation, plan preview, and deterministic engineering runs.
 
 Engine-produced output may be described as `PDM-ready` / `PDM-independent`

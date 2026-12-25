@@ -65,6 +65,8 @@ Examples:
 
 - FreeCAD phases → defined in `parametron-freecad`
 
+- PDM phases → defined in `parametron-pdm`
+
 
 Rules:
 

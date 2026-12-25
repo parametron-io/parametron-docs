@@ -19,8 +19,7 @@ consumption, and normal normalized/raw record-package emission. A
 repository-controlled, contract-compliant external runtime supplies the
 responses. The proof covers `suppress`, `unsuppress`, `hide`, `unhide`, `delete`,
 and combined mutation families, including Part and Assembly destinations.
-It does not establish arbitrary native mutation correctness or cover HTTP API
-target-mutation submission. Real FreeCAD-native supported-action execution is
+It does not establish arbitrary native mutation correctness. Real FreeCAD-native supported-action execution is
 established separately by the opt-in complete real-FreeCAD rehearsal through the
 normal project-mode CLI path; see
 [Complete Real FreeCAD Rehearsal](../adapters/freecad/complete-rehearsal.md).
@@ -43,8 +42,7 @@ not evaluate checks, compare expected and observed values, or normalize records.
 The controlled-runtime Engine proof and real-native FreeCAD proof remain
 separate. The opt-in complete real-FreeCAD rehearsal establishes a live
 production Engine process invoking real FreeCAD through the normal project-mode
-CLI path for supported target actions and metadata, while HTTP API
-target-mutation submission remains outside that proof. See
+CLI path for supported target actions and metadata. See
 [Complete Real FreeCAD Rehearsal](../adapters/freecad/complete-rehearsal.md).
 
 ## Authoring and action evaluation

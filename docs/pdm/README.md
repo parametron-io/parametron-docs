@@ -1,0 +1,38 @@
+# Parametron PDM
+
+PDM is Parametron's authoritative product-level orchestrator and API boundary.
+It owns the product-facing HTTP API, server-side bare Git and content-addressed
+object storage, checkout/locking policy, durable engineering data, policy
+enforcement, job scheduling, and runner coordination.
+
+The durable ownership boundary lives in the
+[System Overview](../architecture/system-overview.md) and
+[Repository Boundaries](../architecture/repo-boundaries.md). This area holds
+PDM-specific design documentation.
+
+## Status
+
+`parametron-pdm` is an early-stage public engineering repository. The design
+manifest is a living document; it describes the intended PDM model and roadmap,
+not established implementation status. Implementation details, commands, and
+repository-local procedure stay in the `parametron-pdm` repository.
+
+## Design Manifest
+
+The [PDM Design Manifest](manifest.md) records the target architecture,
+storage model, checkout/checkin and global lock semantics, workflow and policy
+model, notification engine, data model, API surface, and phased roadmap. It
+also records the technical lessons adopted from Gitea and the DB project
+pilot: server-side bare Git with object storage, database-backed global locks,
+write-ahead check-in intents, outbound runner polling, append-only audit
+events, per-branch commit serialization, local file-attribute handling, and
+content-cache hardlink safety.
+
+## Related Documentation
+
+- [System Overview](../architecture/system-overview.md) — product-level
+  component flow and responsibility boundaries.
+- [Repository Boundaries](../architecture/repo-boundaries.md) — repository
+  ownership rules.
+- [Engine Documentation](../engine/README.md) — Engine CLI execution and
+  engineering record contracts consumed by PDM.

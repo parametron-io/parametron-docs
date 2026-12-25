@@ -31,8 +31,9 @@ The current public Parametron engineering software consists of:
 
 - **Parametron Engine** (`parametron-engine`)
 - **Parametron FreeCAD** (`parametron-freecad`)
+- **Parametron PDM** (`parametron-pdm`)
 
-Both are distributed under the **GNU Affero General Public License v3.0
+They are distributed under the **GNU Affero General Public License v3.0
 (AGPL-3.0)**.
 
 The applicable `LICENSE` file in each repository is authoritative for the legal
