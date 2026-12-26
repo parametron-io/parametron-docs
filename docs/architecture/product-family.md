@@ -12,8 +12,8 @@ document product architecture.
 family, not to any single component.
 
 Individual engineering components are named `parametron-<component>`, for
-example `parametron-engine`, `parametron-freecad`, and `parametron-pdm`. See
-[Naming Conventions](../conventions/naming.md).
+example `parametron-engine`, `parametron-freecad`, `parametron-pdm`, and
+`parametron-studio`. See [Naming Conventions](../conventions/naming.md).
 
 ## Product Components and Current Focus
 
@@ -30,12 +30,12 @@ deterministic local/headless runtime pipeline:
   production. It is a one-shot CLI executor, not a service.
 - **FreeCAD** (`parametron-freecad`) is one CAD adapter/runtime implementation
   operating behind Engine-owned contracts.
-- **PDM** (`parametron-pdm`) is the product orchestrator and API boundary; it
-  is in initial implementation. Its design manifest lives in
-  [PDM Documentation](../pdm/README.md).
-- **Runner** is the persistent job execution service delivered with PDM in the
-  initial phases.
-- **Studio** is the future desktop client.
+- **PDM** (`parametron-pdm`) is the product orchestrator and API boundary; its
+  design manifest lives in [PDM Documentation](../pdm/README.md) and its
+  production operations/runbooks live in the PDM repository.
+- **Runner** is the persistent job execution service delivered with PDM.
+- **Studio** (`parametron-studio`) is the desktop client repository; its
+  implementation-local stack, commands, and Phase tracking live there.
 
 ## Engine Independence
 
@@ -53,5 +53,6 @@ raw native evidence or duplicating Engine normalization and verification rules.
 
 The [System Overview](system-overview.md) defines the responsibilities of the
 product components without prescribing their implementation status. Detailed
-implementation documentation for components that do not have a public
-repository yet remains outside this repository.
+implementation documentation, stack decisions, commands, and Phase tracking
+remain in each component's owning repository (`parametron-engine`,
+`parametron-freecad`, `parametron-pdm`, and `parametron-studio`).

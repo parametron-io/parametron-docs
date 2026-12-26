@@ -5,16 +5,20 @@ deterministic engineering automation and CAD runtime integration.
 
 Parametron is early-stage. Parametron uses one product execution flow for both
 single-user and multi-user installations: `Studio -> PDM -> Runner -> Engine ->
-CAD adapter`. PDM (`parametron-pdm`) is in initial implementation; the
-completed public engineering implementation focus remains **Engine + FreeCAD**.
+CAD adapter`. The public repositories cover Engine, FreeCAD, PDM, and the
+Studio desktop client; implementation status and runbooks live in each owning
+repository.
 
 - `parametron-engine` — deterministic engineering validation, planning,
   execution, adapter contracts, and normalized engineering record production.
 - `parametron-freecad` — FreeCAD runtime operations behind Engine-owned
   contracts.
-- `parametron-pdm` — initial implementation of the product-facing PDM API,
-  storage, locking, and job orchestration; see the
+- `parametron-pdm` — product-facing PDM API, storage, locking, job
+  orchestration, production operations, and durable records; see the
   [PDM Design Manifest](docs/pdm/manifest.md).
+- `parametron-studio` — desktop client (Tauri v2 Rust backend and
+  React/TypeScript/Vite frontend) consuming the PDM API; implementation-local
+  stack decisions, commands, and Phase tracking live in that repository.
 
 ## Scope of This Repository
 
@@ -22,9 +26,8 @@ This repository owns the **public cross-repository engineering architecture,
 conventions, and workflow documentation** for the Parametron product components.
 
 - Implementation-local documentation stays in the repository that owns the
-  behavior.
-- Other Parametron product names and product lines (such as Studio) exist, but
-  their architecture and plans are outside the scope of this repository.
+  behavior, including desktop UX, stack decisions, runtime commands, and
+  Phase tracking in `parametron-studio`.
 - A reference here does not imply that a component is available or
   production-ready.
 

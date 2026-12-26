@@ -9,13 +9,13 @@ the linked canonical files below instead of duplicating their rules here.
 `parametron-docs` owns public cross-repository architecture, adapter contracts,
 conventions, phases, verification standards, and workflow documentation for the
 Parametron product components (Studio, PDM, Runner, Engine, CAD adapters), with
-the completed implementation focus on Engine + FreeCAD and initial PDM
-implementation.
+implementation-local work owned by `parametron-engine`, `parametron-freecad`,
+`parametron-pdm`, and `parametron-studio`.
 
-Implementation code, runtime behavior, tests, and implementation-local
-documentation stay in the repository that owns the behavior
-(`parametron-engine` or `parametron-freecad`). Do not document unsupported
-behavior or make this repository a private development journal or status store.
+Implementation code, runtime behavior, tests, stack decisions, commands, and
+implementation-local documentation stay in the repository that owns the
+behavior. Do not document unsupported behavior or make this repository a
+private development journal or status store.
 
 ## Canonical navigation
 
