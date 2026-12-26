@@ -12,10 +12,12 @@ PDM-specific design documentation.
 
 ## Status
 
-`parametron-pdm` is an early-stage public engineering repository. The design
-manifest is a living document; it describes the intended PDM model and roadmap,
-not established implementation status. Implementation details, commands, and
-repository-local procedure stay in the `parametron-pdm` repository.
+`parametron-pdm` is the public PDM implementation repository. The design
+manifest is a living document describing the intended PDM model and roadmap;
+implementation details, commands, production operations runbook, and
+repository-local procedure stay in the `parametron-pdm` repository. PDM's
+production-readiness Phase 4 slice is complete, and Studio desktop client
+implementation continues in `parametron-studio`.
 
 ## Design Manifest
 

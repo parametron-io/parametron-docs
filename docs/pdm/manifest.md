@@ -277,7 +277,7 @@ Unlike GitHub Projects, Parametron Project Manager offers two complementary view
 
 ## 11. Phased Implementation Roadmap
 
-> **Scope Note:** `Parametron Studio` (desktop UI/UX) is out of scope for Phases 1–3; it is handled in **Phase 4**. During Phases 1–3, all flows are verified through the PDM HTTP API / a simple CLI and CI-first; the reference graph also comes only from Engine during Phases 1–3.
+> **Scope Note:** `Parametron Studio` (desktop UI/UX) is out of scope for Phases 1–3. The PDM-owned production readiness slice of Phase 4 is implementation-complete in `parametron-pdm`; the desktop client implementation is tracked in the `parametron-studio` repository (current Phase: [Studio desktop client foundation](https://github.com/parametron-io/parametron-studio/issues/1)). During Phases 1–3, all flows are verified through the PDM HTTP API / a simple CLI and CI-first; the reference graph also comes only from Engine during Phases 1–3.
 
 ### Phase 1 — "Hello, CAD" MVP (Core PDM & CI-First)
 - 1 Project, 1 Repo, 1 User (fixed/basic identity), Bare Git + `ObjectStorage` (`local` / `MinIO` + `ServeDirectURL`).
@@ -295,4 +295,5 @@ Unlike GitHub Projects, Parametron Project Manager offers two complementary view
 - Optional external notification adapters (`webhook`, `email`), `storage_quota_bytes` limits, generic `shell`/`container` Runner executor, and Hybrid Backup/Restore automation (`DB + S3 + bare Git`).
 
 ### Phase 4 — Parametron Studio (Desktop Client)
-- Desktop UI/UX, `~/.parametron/cache/<sha256>` local content cache, In-App notification stream, opening files in the local CAD application, and CAD-aware additional lock (`checkout --append`) flows.
+- **PDM-owned production readiness slice:** production auth/config/S3/runner/delivery security/observability/Studio-facing browsing/attachments/lifecycle/release validation and operations runbook are implemented in `parametron-pdm`.
+- **Desktop client (`parametron-studio`):** desktop UI/UX, `~/.parametron/cache/<sha256>` local content cache, In-App notification stream, opening files in the local CAD application, and CAD-aware additional lock (`checkout --append`) flows. Implementation-local stack decisions and Phase tasks live in `parametron-studio`.

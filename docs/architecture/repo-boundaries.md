@@ -35,12 +35,17 @@ execution flow.
 
 ## Studio
 
-Studio (`parametron-studio`, future desktop client) owns:
+Studio (`parametron-studio`) owns:
 
 - the desktop user experience, project interaction, DSL authoring, engineering
   views, and user-initiated operations;
 - PDM API client behavior and the local content-addressed cache used to avoid
   redundant binary downloads.
+
+Implementation-local desktop architecture, stack decisions, commands, and
+Phase tracking live in `parametron-studio` (current Phase:
+[Studio desktop client foundation](https://github.com/parametron-io/parametron-studio/issues/1)).
+This document owns only the cross-repository Studio boundary.
 
 Studio does not own:
 
